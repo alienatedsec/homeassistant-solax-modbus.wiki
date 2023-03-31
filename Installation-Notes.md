@@ -1,3 +1,4 @@
+## SolaX Inverters
 **Only the SolaX Gen2 & SolaX Gen3 Hybrids have built in Ethernet.**
 - **(The Qcells Q.VOLT HYB-G3-3P is a SolaX Gen4 despite the G3 naming)**
 
@@ -79,3 +80,20 @@ It should be possible to connect multiple inverters to the same Waveshare adapte
 > When configuring the SolaX Modbus Integration, tick the 'RS485 serial port' flag, and specify the actual serial port name  (as seen in the output of 'ls /dev/ttyUSB*'). In case you have more than one usb device, it makes sense to use the name seen in the output of 'ls /dev/serial/by-id'. In this setup, the IP address and TCP port do not matter, use 'localhost' as IP address and leave the TCP port default 502.
 
 ## Other Options: see [Compatible RS485 Adapters](Compatible-RS485-Adaptors)
+
+## Solis Inverters
+
+Those with a socket for a datalogger - e.g., Hybrid models.
+
+The integration could rely on the Modbus TCP supported by some Solis dataloggers. However, there are certain challenges and proposed solutions:
+- `DLS-L` - **compatible** - an obsolete datalogger - hard to get, and no longer supported by Solis. There are newer and older models with different support levels. If you have a newer one with a serial number starting `1920xxxxxx`, you are lucky in some way. **The older ones are likely not to work.**
+- `S2-WL-ST` - **compatible** - it will stop reporting to Solis Cloud **(*)** once you configure the integration and start polling data to Home Assistant (and that means any other integration too).
+- `DLS-W` - **not compatible** - an obsolete datalogger - you should search for SolarMan-based integrations.
+- `S3-WIFI-ST` - **not compatible** - a newer model - works with the Solis Cloud only.
+- You could connect your inverter using any of the [Compatible RS485 Adaptors](https://github.com/wills106/homeassistant-solax-modbus/wiki/Compatible-RS485-Adaptors) when combined with the female plug `Exceedconn EC04681-2023-BF` - as there is no datalogger, there will be no Solis Cloud **(*)** reporting.
+- A combined method of Solis Cloud and Home Assistant using [any Datalogger](https://github.com/alienatedsec/solis-ha-modbus-cloud#supported-solis-dataloggers) as well as wiring, and how to connect and configure Waveshare devices to work with this integration are described in detail at https://github.com/alienatedsec/solis-ha-modbus-cloud
+
+**(*) Disconnecting Solis Cloud is to prevent Solis engineers and your installer to support and monitor your PV installation.**
+
+The comparison of functions and dependencies:
+![](https://github.com/alienatedsec/solis-ha-modbus-cloud/blob/master/images/datalogger-table.png)
